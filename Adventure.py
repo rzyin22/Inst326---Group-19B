@@ -11,28 +11,37 @@ enter shop: choose to either upgrade, or buy powerups (randomly generate 3)
 
 
 """
+
+
+def move_checker(input):
+    valid_moves = ["rock","scissors","scissors"]
+    if input.lower() in valid_moves:
+        return True
+    else:
+        print("please enter either rock, paper, or scissors")
+        return False
+
+def instructions():
+    print("""Welcome to Ultimate Rock Paper Scissors /n
+
+
+
+    """)
 class NewGame:
+    def __init__(self):
+        self.new_player = None
+        self.current_op = None #current_opponent
+
     def start_game(self):
-        self.instructions()
+        instructions()
         name = input("Please enter your name")
-        new_player = Player(name)
+        self.new_player = Player.Player(name)
 
 
-    def instructions(self):
-        print("""Welcome to Ultimate Rock Paper Scissors /n
-        
-        
-        
-        """)
+
     def check_win(self):
-        pass
+        if self.new_player.score() >= 100:
+            return True
+        return False
     def create_opponent(self):
         pass
-
-    def move_checker(self, input):
-        valid_moves = ["rock","scissors","scissors"]
-        if input in valid_moves:
-            return True
-        else:
-            print("please enter either rock, paper, or scissors")
-            return False
