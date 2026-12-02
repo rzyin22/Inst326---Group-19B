@@ -30,13 +30,14 @@ class Player:
         self.rock = Rock()
         self.paper = Paper()
         self.scissors = Scissors()
-        
+#Method to sepnd money    
     def spend_money(self, amount):
         if self.money < amount:
             raise ValueError("You do not have enough money.")
         self.money -= amount
-
+#Method to be earn money
     def earn_money(self, amount):
+        
         self.money += amount
     
     def __str__(self):
