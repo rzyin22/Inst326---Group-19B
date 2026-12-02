@@ -56,7 +56,18 @@ remove_PU(self): Removes used powerups (e.g laminated when used once).
 
 """
 class Move(ABC):
-    pass
+    def __init__(self):
+        self.name = ""
+        self.stage = 1
+        self.base_points = 10
+#Goes up one stage and adds to the base score. Gives an error if it's already at stage 3.
+    def upgrade(self)
+        if self.stage >= 3:
+            raise ValueError("Already at max stage")
+        self.stage += 1
+        self.base_points += 5
+
+        
 
 class Rock(Move):
     pass
