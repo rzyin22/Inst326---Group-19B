@@ -18,11 +18,29 @@ __str__(self): Returns a string containing the players stats
 
 """
 from abc import ABC, abstractmethod
+import random
 
 class Player:
     def __init__(self):
-        pass
+        self.money = 35
+        self.health = 75
+        self.score = 0
+        self.powerups = []
+        self.luck_modifier = 1.0???
+        self.rock = Rock()
+        self.paper = Paper()
+        self.scissors = Scissors()
+        
+    def spend_money(self, amount):
+        if self.money < amount:
+            raise ValueError("You do not have enough money.")
+        self.money -= amount
 
+    def earn_money(self, amount):
+        self.money += amount
+    
+    def __str__(self):
+        return f"Health: {self.health} | Money: {self.money} | Score: {self.score}"
 """
 TODO:
 Variables
