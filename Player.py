@@ -21,12 +21,13 @@ from abc import ABC, abstractmethod
 import random
 
 class Player:
-    def __init__(self):
+    def __init__(self, name):
+        self.name = name
         self.money = 35
         self.health = 75
         self.score = 0
         self.powerups = []
-        self.luck_modifier = 1.0???
+        self.luck_modifier = 1.0
         self.rock = Rock()
         self.paper = Paper()
         self.scissors = Scissors()
@@ -37,10 +38,16 @@ class Player:
         self.money -= amount
 
     def earn_money(self, amount):
-        self.money += amount
+        if amount > 0:
+            self.money += amount
     
     def __str__(self):
         return f"Health: {self.health} | Money: {self.money} | Score: {self.score}"
+
+    def add_score(self, points):
+        if points > 0:
+            self.score += points
+
 """
 TODO:
 Variables
@@ -54,11 +61,42 @@ add_PU(Powerup): Adds the specified powerup if it is in Valid_moves for this mov
 remove_PU(self): Removes used powerups (e.g laminated when used once).
 
 """
+
 class Move(ABC):
-    pass
+    @abstractmethod
+    def get_points(self, player):
+        pass
+    def upgrade(self):
+        pass
+    def add_PU(self, powerup):
+        pass
+    def remove_PU(self):
+        pass
+    def calculate_points(self, player):
+        return self.get_points(player)
 
 class Rock(Move):
-    pass
+    def __init__(self):
+        self.base_points = 10
+        self.stage = 1 #max 3 stages
+        self.has_powerup = None
+        self.eligible_powerups = ["","",""] #WIP
+
+    def get_points(self, player):
+            return self.base_points + int(random.random()*player.get_luck())
+
+    def upgrade(self):
+        if self.stage >= 3:
+            raise ValueError("Already at max stage")
+        else:
+            self.stage += 1
+            self.base_points += 5
+
+    def add_PU(self, powerup):
+        if self.has_powerup:
+            self.has_powerup = "powerup"
+    def remove_PU(self,):
+        pass
 
 class Paper(Move):
     pass
