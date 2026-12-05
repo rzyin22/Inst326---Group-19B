@@ -64,42 +64,51 @@ remove_PU(self): Removes used powerups (e.g laminated when used once).
 
 class Move(ABC):
     @abstractmethod
-    def get_points(self, player):
-        pass
-    def upgrade(self):
-        pass
-    def add_PU(self, powerup):
-        pass
-    def remove_PU(self):
-        pass
-    def calculate_points(self, player):
-        return self.get_points(player)
-
-class Rock(Move):
-    def __init__(self):
-        self.base_points = 10
-        self.stage = 1 #max 3 stages
-        self.has_powerup = None
-        self.eligible_powerups = ["","",""] #WIP
+    def __init__(self, power_up=None, stage=1):
+        self.base_points = 5 + stage*5
+        self.stage = stage # max 3 stages
+        self.__power_up = power_up
 
     def get_points(self, player):
-            return self.base_points + int(random.random()*player.get_luck())
+        return self.base_points + int(random.random() * player.get_luck())
 
-    def upgrade(self):
+    def set_stage(self):
         if self.stage >= 3:
             raise ValueError("Already at max stage")
         else:
             self.stage += 1
             self.base_points += 5
 
-    def add_PU(self, powerup):
-        if self.has_powerup:
-            self.has_powerup = "powerup"
-    def remove_PU(self,):
-        pass
+    def remove_PU(self):
+        self.__power_up = None
 
-class Paper(Move):
+class Rock(Move):
+    def __init__(self, power_up=None):
+        super().__init__(power_up)
+        self.eligible_powerups = ["Thorny","Heavy","Shiny"]
+
+    def set_power_up(self, new_power):
+        """
+
+        """
+        if self.__power_up:
+            print("Cannot add additional powerups to this move")
+        elif new_power in self.eligible_powerups:
+            self.__power_up = new_power
+
+    def get_power_up(self):
+        return None
+
+
+class Paper(Move): #same as rock class, but different eligible powerups ig
     pass
 
 class Scissors(Move):
     pass
+
+class Powerup:
+    pass
+
+    descriptions = {"Thorny":"Double the points when winning, double the health lost when losing",
+                    "Heavy":"Beats Paper. Once.",
+                    "Shiny":""}
