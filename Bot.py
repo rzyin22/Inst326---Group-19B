@@ -41,20 +41,22 @@ class Opponent(Player):
 
 
         """
-        if difficulty == "Rookie": #No powerups
-            self.rock = Player.Rock()
-            self.paper = Player.Paper()
-            self.scissors = Player.Scissors()
-        elif difficulty == "Wizard":#some powerups, upgraded
-            pass
-        elif difficulty == "Champion":#powerups, upgraded
-            pass
+        self.rock = self.make_rock(difficulty)
+        self.paper = self.make_paper(difficulty)
+        self.scissors = self.make_scissors(difficulty)
         self.moveset = [self.rock, self.paper, self.scissors]
 
-    def make_rock(self):
-        pass
+    def make_rock(self, difficulty):
+        if difficulty == "Wizard":
+            power_up_pool = ["Thorny","Heavy","Shiny",None,None,None] #50 percent chance of no powerup
+            return Player.Rock(power_up_pool[random.randint(0,5)], random.randint(1,2))
+        elif difficulty == "Champion":
+            power_up_pool = ["Thorny", "Heavy", "Shiny"]
+            return Player.Rock(power_up_pool[random.randint(0,2)], random.randint(2,3))
+        else:
+            return Player.Rock()
 
-    def make_paper(self):
+    def make_paper(self,difficulty):
         pass
-    def make_scissors(self):
+    def make_scissors(self,difficulty):
         pass

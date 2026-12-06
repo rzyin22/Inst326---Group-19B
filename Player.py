@@ -83,8 +83,8 @@ class Move(ABC):
         self.__power_up = None
 
 class Rock(Move):
-    def __init__(self, power_up=None):
-        super().__init__(power_up)
+    def __init__(self, power_up=None, stage=1):
+        super().__init__(power_up, stage)
         self.eligible_powerups = ["Thorny","Heavy","Shiny"]
 
     def set_power_up(self, new_power):
@@ -101,10 +101,14 @@ class Rock(Move):
 
 
 class Paper(Move): #same as rock class, but different eligible powerups ig
-    pass
+    def __init__(self, power_up=None):
+        super().__init__(power_up)
+        self.eligible_powerups = ["Thorny", "Laminated", ""]
 
 class Scissors(Move):
-    pass
+    def __init__(self, power_up=None):
+        super().__init__(power_up)
+        self.eligible_powerups = ["Thorny", "", ""]
 
 class Powerup:
     pass
