@@ -115,4 +115,6 @@ class Powerup:
 
     descriptions = {"Thorny":"Double the points when winning, double the health lost when losing",
                     "Heavy":"Beats Paper. Once.",
-                    "Shiny":""}
+                    "Shiny":"Double money after battle if win",
+                    "Carbon Fiber":"Reduces health lost on loss",
+                    "Karambit":"Wins if you tie"}
