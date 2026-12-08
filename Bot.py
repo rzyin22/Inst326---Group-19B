@@ -14,19 +14,26 @@ generate_upgrades(level): Gives opponent random/pseudorandom powerups from the g
 
 class Opponent(Player):
     def __init__(self, difficulty):
-        """Create an instance of a new bot opponent with moves
-
-        """
+        """Create an instance of a new bot opponent with moves"""
+        super().__init__()
+        self.difficulty = difficulty
+        self.name = difficulty
         self.moveset = []
         self.rock = None
         self.paper = None
         self.scissors = None
         if difficulty == "Rookie":
-            pass
+            self.health = 50
+            self.luck_modifier = 1.0
         elif difficulty == "Wizard":
-            pass
+            self.health = 75
+            self.luck_modifier = 1.1
         elif difficulty == "Champion":
-            pass
+            self.health = 100
+            self.luck_modifier = 1.25
+        else:
+            raise ValueError(f"Unknown difficulty: {difficulty}")
+        self.create_moveset(difficulty)
 
     def choose_move(self, player, player_move):
         if player.luck_modifier == 1:
@@ -48,7 +55,7 @@ class Opponent(Player):
 
     def make_rock(self, difficulty):
         if difficulty == "Wizard":
-            power_up_pool = ["Thorny","Heavy","Shiny",None,None,None] #50 percent chance of no powerup
+            power_up_pool = ["Thorny", "Heavy", "Shiny", None, None, None] #50 percent chance of no powerup
             return Player.Rock(power_up_pool[random.randint(0,5)], random.randint(1,2))
         elif difficulty == "Champion":
             power_up_pool = ["Thorny", "Heavy", "Shiny"]
@@ -56,7 +63,30 @@ class Opponent(Player):
         else:
             return Player.Rock()
 
-    def make_paper(self,difficulty):
-        pass
-    def make_scissors(self,difficulty):
-        pass
+    def make_paper(self, difficulty):
+        if difficulty == "Wizard":
+            power_up_pool = ["Thorny", "Laminated", "Shiny", None, None, None] #50% chance of no powerup
+            return Player.Paper(power_up_pool[random.randint(0, 5)], random.randint(1, 2))
+        elif difficulty == "Champion":
+            power_up_pool = ["Thorny", "Laminated", "Shiny"]
+            return Player.Paper(power_up_pool[random.randint(0, 2)], random.randint(2, 3))
+        else:
+            return Player.Paper()
+    def make_scissors(self, difficulty):
+        if difficulty == "Wizard":
+            power_up_pool = ["Thorny", "Shiny", None, None] #50% chance of no powerup
+            return Player.Scissors(power_up_pool[random.randint(0, 3)], random.randint(1, 2))
+        elif difficulty == "Champion":
+            power_up_pool = ["Thorny", "Shiny"]
+            return Player.Scissors(power_up_pool[random.randint(0, 1)], random.randint(2,3))
+        else:
+            return Player.Scissors()
+
+
+
+
+
+
+
+
+
