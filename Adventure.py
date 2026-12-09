@@ -1,3 +1,4 @@
+import Logic
 import Player
 from Bot import Opponent
 #from Logic import Algorithm
@@ -21,10 +22,11 @@ def move_checker(input):
         return False
 
 def instructions():
-    print("""Welcome to Ultimate Rock Paper Scissors /n
-
-
-
+    print("""
+Welcome to Ultimate Rock Paper Scissors
+Your goal is to win enough rock-paper-scissors matches to reach a score of 100!
+After every match, you gain money and have an option to upgrade your moves to score more points, 
+or buy powerups for them to tip the balance in your favor.
     """)
 class NewGame:
     def __init__(self):
@@ -34,10 +36,29 @@ class NewGame:
 
     def start_game(self):
         instructions()
-        name = input("Please enter your name")
+        name = input("Please enter your name:\n")
         self.new_player = Player.Player(name)
         print(self.new_player)
 
+    def new_match(self):
+        match_end = False # game is not won yet
+        result = None
+        while not match_end:
+            move_input = input("Choose Your Action: \nRock, Paper, or Scissors")
+            while not move_checker(move_input): #repeats until valid input
+                move_input = input("Choose Your Action: \nRock, Paper, or Scissors")
+            move = self.new_player.get_move(move_input) #returns a player's move object based on a matching str #NOT IMPLEMENTED YET
+            op_move = self.current_op.choose_move(self.new_player, move)
+            result = Logic.calculate_result(self.new_player, self.current_op, move,op_move) #NOT IMPLEMENTED YET, SHOULD RETURN RESULT
+
+            if result != "Tie":
+                match_end = False
+            else:
+                print("Tie! Go again!")
+        if result == "win":
+            return True
+        else:
+            return False
 
 
     def check_win(self):
