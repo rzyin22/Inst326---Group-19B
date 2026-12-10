@@ -51,15 +51,22 @@ class NewGame:
 
         """
         self.start_game() #player creation
+
+        #FOR DEMO ONLY
+        self.new_player.health = 20
+
         while not self.game_state:
             self.get_round_info()
             print(self.new_player)
             self.new_match() #starts a new match of rock paper scissors
             print(self.new_player)
-            self.check_win()
+            if self.check_win():
+                break
+            if self.check_loss():
+                break
             Shop.open(self.new_player) # not implemented yet
             self.round+=1
-
+        print("game over!")
 
 
     def start_game(self):
@@ -97,6 +104,12 @@ class NewGame:
             result = Logic.calculate_result(self.new_player, self.current_op, move,op_move) #NOT IMPLEMENTED YET, SHOULD RETURN RESULT
             print(result)
             if result != "Tie":#checks for a tie, ends game if none
+                if result == "Win":
+                    #print("you won")
+                    break
+                elif result == "Loss":
+                    #print("you lost")
+                    break
                 match_end = True
             else:
                 print("Tie! Go again!") #continues loop
@@ -113,6 +126,10 @@ class NewGame:
         if self.new_player.score >= 100:
             self.game_state = True
         self.game_state = False
+
+    def check_loss(self):
+        if self.new_player.health <=0:
+            self.game_state = True
 
     def create_opponent(self):
         """creates a new opponent depending on how many rounds have passed
