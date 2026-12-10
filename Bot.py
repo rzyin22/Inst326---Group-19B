@@ -10,7 +10,7 @@ generate_upgrades(level): Gives opponent random/pseudorandom powerups from the g
 
 """
 
-class Opponent(Player):
+class Opponent(Player.Player):
     def __init__(self, difficulty):
         """Create an instance of a new bot opponent with moves"""
         super().__init__()
@@ -63,20 +63,21 @@ class Opponent(Player):
 
     def make_paper(self, difficulty):
         if difficulty == "Wizard":
-            power_up_pool = ["Thorny", "Laminated", "Shiny", None, None, None] #50% chance of no powerup
+            power_up_pool = ["Thorny", "Carbon Fiber", "Shiny", None, None, None] #50% chance of no powerup
             return Player.Paper(power_up_pool[random.randint(0, 5)], random.randint(1, 2))
         elif difficulty == "Champion":
-            power_up_pool = ["Thorny", "Laminated", "Shiny"]
+            power_up_pool = ["Thorny", "Carbon Fiber", "Shiny"]
             return Player.Paper(power_up_pool[random.randint(0, 2)], random.randint(2, 3))
         else:
             return Player.Paper()
+
     def make_scissors(self, difficulty):
         if difficulty == "Wizard":
-            power_up_pool = ["Thorny", "Shiny", None, None] #50% chance of no powerup
-            return Player.Scissors(power_up_pool[random.randint(0, 3)], random.randint(1, 2))
+            power_up_pool = ["Thorny", "Karambit", "Shiny", None, None, None] #50% chance of no powerup
+            return Player.Scissors(power_up_pool[random.randint(0, 5)], random.randint(1, 2))
         elif difficulty == "Champion":
-            power_up_pool = ["Thorny", "Shiny"]
-            return Player.Scissors(power_up_pool[random.randint(0, 1)], random.randint(2,3))
+            power_up_pool = ["Thorny", "Karambit", "Shiny"]
+            return Player.Scissors(power_up_pool[random.randint(0, 2)], random.randint(2,3))
         else:
             return Player.Scissors()
 
