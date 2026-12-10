@@ -48,6 +48,14 @@ class Player:
         if points > 0:
             self.score += points
 
+    def get_move(self,move):
+        if move.lower() == "rock":
+            return self.rock
+        elif move.lower()== "paper":
+            return self.paper
+        else:
+            return self.scissors
+
 """
 TODO:
 Variables
@@ -82,6 +90,9 @@ class Move(ABC):
     def remove_PU(self):
         self.__power_up = None
 
+    def __str__(self):
+        pass
+
 class Rock(Move):
     def __init__(self, power_up=None, stage=1):
         super().__init__(power_up, stage)
@@ -99,16 +110,32 @@ class Rock(Move):
     def get_power_up(self):
         return None
 
+    def __str__(self):
+        if self.__power_up:
+            return f"Rock, stage: {self.stage}, power up: {self.__power_up}"
+        else:
+            return f"Rock, stage: {self.stage}"
 
 class Paper(Move): #same as rock class, but different eligible powerups ig
-    def __init__(self, power_up=None):
+    def __init__(self, power_up=None, stage=1):
         super().__init__(power_up)
         self.eligible_powerups = ["Thorny", "Laminated", ""]
+    def __str__(self):
+        if self.__power_up:
+            return f"Paper, stage: {self.stage}, power up: {self.__power_up}"
+        else:
+            return f"Paper, stage: {self.stage}"
 
 class Scissors(Move):
-    def __init__(self, power_up=None):
+    def __init__(self, power_up=None, stage=1):
         super().__init__(power_up)
         self.eligible_powerups = ["Thorny", "", ""]
+
+    def __str__(self):
+        if self.__power_up:
+            return f"Scissors, stage: {self.stage}, power up: {self.__power_up}"
+        else:
+            return f"Scissors, stage: {self.stage}"
 
 class Powerup:
     pass
