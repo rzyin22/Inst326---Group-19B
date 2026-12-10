@@ -1,4 +1,4 @@
-"""Battle logic for Ultimate Rock Paper Scissors (basic version).
+"""Battle logic for Ultimate Rock Paper Scissors (basic version)."""
 
 
 # Which move each move beats.
