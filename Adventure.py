@@ -1,7 +1,6 @@
 import Logic
 import Player
 from Bot import Opponent
-#from Logic import Algorithm
 import Shop
 """
 Gameplay Loop:
@@ -48,7 +47,7 @@ class NewGame:
         self.game_state = False
 
     def instance(self):
-        """Runs the game
+        """Runs the game loop
 
         """
         self.start_game() #player creation
@@ -56,8 +55,10 @@ class NewGame:
             self.get_round_info()
             print(self.new_player)
             self.new_match() #starts a new match of rock paper scissors
+            print(self.new_player)
             self.check_win()
-            #Shop.open() # not implemented yet
+            Shop.open(self.new_player) # not implemented yet
+            self.round+=1
 
 
 
@@ -71,8 +72,6 @@ class NewGame:
         instructions()
         name = input("Please enter your name:\n")
         self.new_player = Player.Player(name)
-        print(self.new_player.name)
-        print(self.new_player)#prints basic player stats
 
 
     def new_match(self):
@@ -94,17 +93,15 @@ class NewGame:
                 move_input = input("Choose Your Action: \nRock, Paper, or Scissors\n")
             move = self.new_player.get_move(move_input) #returns a player's move object based on a matching str #NOT IMPLEMENTED YET
             op_move = self.current_op.choose_move(self.new_player, move)
+            print(f"Your opponent chose: {op_move}")
             result = Logic.calculate_result(self.new_player, self.current_op, move,op_move) #NOT IMPLEMENTED YET, SHOULD RETURN RESULT
-
+            print(result)
             if result != "Tie":#checks for a tie, ends game if none
-                match_end = False
+                match_end = True
             else:
                 print("Tie! Go again!") #continues loop
                 continue
-        if result == "Win": # win case
-            return True
-        else: # loss case
-            return False
+
 
 
     def check_win(self):
@@ -113,7 +110,7 @@ class NewGame:
 
         Returns: bool
         """
-        if self.new_player.score() >= 100:
+        if self.new_player.score >= 100:
             self.game_state = True
         self.game_state = False
 
@@ -139,7 +136,10 @@ class NewGame:
         """formats the current round number and prints
         side effect: prints as str
         """
-        print(f"Round:{self.round}")
+        print(f"Round: {self.round}")
 
-demo = NewGame()
-demo.instance()
+if __name__ == "__main__":
+    #testing goes here
+    demo = NewGame()
+    assert demo.round == 1
+    demo.instance()

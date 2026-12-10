@@ -13,7 +13,7 @@ generate_upgrades(level): Gives opponent random/pseudorandom powerups from the g
 class Opponent(Player.Player):
     def __init__(self, difficulty):
         """Create an instance of a new bot opponent with moves"""
-        super().__init__()
+        super().__init__(difficulty)
         self.difficulty = difficulty
         self.name = difficulty
         self.moveset = []
@@ -59,7 +59,7 @@ class Opponent(Player.Player):
             power_up_pool = ["Thorny", "Heavy", "Shiny"]
             return Player.Rock(power_up_pool[random.randint(0,2)], random.randint(2,3))
         else:
-            return Player.Rock()
+            return Player.Rock
 
     def make_paper(self, difficulty):
         if difficulty == "Wizard":
@@ -69,7 +69,7 @@ class Opponent(Player.Player):
             power_up_pool = ["Thorny", "Carbon Fiber", "Shiny"]
             return Player.Paper(power_up_pool[random.randint(0, 2)], random.randint(2, 3))
         else:
-            return Player.Paper()
+            return Player.Paper
 
     def make_scissors(self, difficulty):
         if difficulty == "Wizard":
@@ -79,7 +79,7 @@ class Opponent(Player.Player):
             power_up_pool = ["Thorny", "Karambit", "Shiny"]
             return Player.Scissors(power_up_pool[random.randint(0, 2)], random.randint(2,3))
         else:
-            return Player.Scissors()
+            return Player.Scissors
 
 
 
