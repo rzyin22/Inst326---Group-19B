@@ -52,3 +52,22 @@ def upgrade(player, move_input):
         return
     move.set_stage()
     print(f"{move_input.capitalize()} upgraded to stage {move.stage}!")
+
+
+def open(player):
+    """opens the shop, keeps looping until the player types leave
+    Args:
+        player (Player)
+    Side effect: asks for input and prints the shop stuff
+    """
+    shop_open = True
+    while shop_open:
+        print("\n----- SHOP -----")
+        show_moves(player)
+        choice = input("Type rock, paper, or scissors to upgrade, or leave to exit:\n").lower()
+        if choice == "leave":
+            shop_open = False
+        elif choice in ["rock", "paper", "scissors"]:
+            upgrade(player, choice)
+        else:
+            print("Invalid input. please enter rock, paper, scissors, or leave")
