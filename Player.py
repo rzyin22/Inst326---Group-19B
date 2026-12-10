@@ -40,7 +40,6 @@ class Player:
     def earn_money(self, amount):
         if amount > 0:
             self.money += amount
-    
     def __str__(self):
         return f"Health: {self.health} | Money: {self.money} | Score: {self.score}"
 
@@ -75,7 +74,7 @@ class Move(ABC):
     def __init__(self, power_up=None, stage=1):
         self.base_points = 5 + stage*5
         self.stage = stage # max 3 stages
-        self.__power_up = power_up
+        self.power_up = power_up
 
     def get_points(self, player):
         return self.base_points + int(random.random() * player.get_luck())
@@ -88,7 +87,7 @@ class Move(ABC):
             self.base_points += 5
 
     def remove_PU(self):
-        self.__power_up = None
+        self.power_up = None
 
     def __str__(self):
         pass
@@ -102,17 +101,17 @@ class Rock(Move):
         """
 
         """
-        if self.__power_up:
+        if self.power_up:
             print("Cannot add additional powerups to this move")
         elif new_power in self.eligible_powerups:
-            self.__power_up = new_power
+            self.power_up = new_power
 
     def get_power_up(self):
         return None
 
     def __str__(self):
-        if self.__power_up:
-            return f"Rock, stage: {self.stage}, power up: {self.__power_up}"
+        if self.power_up:
+            return f"Rock, stage: {self.stage}, power up: {self.power_up}"
         else:
             return f"Rock, stage: {self.stage}"
 
@@ -121,8 +120,8 @@ class Paper(Move): #same as rock class, but different eligible powerups ig
         super().__init__(power_up)
         self.eligible_powerups = ["Thorny", "Laminated", ""]
     def __str__(self):
-        if self.__power_up:
-            return f"Paper, stage: {self.stage}, power up: {self.__power_up}"
+        if self.power_up:
+            return f"Paper, stage: {self.stage}, power up: {self.power_up}"
         else:
             return f"Paper, stage: {self.stage}"
 
@@ -132,8 +131,8 @@ class Scissors(Move):
         self.eligible_powerups = ["Thorny", "", ""]
 
     def __str__(self):
-        if self.__power_up:
-            return f"Scissors, stage: {self.stage}, power up: {self.__power_up}"
+        if self.power_up:
+            return f"Scissors, stage: {self.stage}, power up: {self.power_up}"
         else:
             return f"Scissors, stage: {self.stage}"
 
