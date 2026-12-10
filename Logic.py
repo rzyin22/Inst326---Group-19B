@@ -8,8 +8,27 @@ LIFE_LOST = 10   # health lost on a normal loss
 
 
 def move_name(move):
-    """Return "rock", "paper" or "scissors" from a move object's class name."""
-    return type(move).__name__.lower()
+    """Return "rock", "paper" or "scissors" for a move.
+
+    Works with a string like "Rock", a move class like Rock, or a move
+    object like Rock() (it uses the class name, so Rock gives "rock").
+
+    ValueError if move is None (the bot didn't pick a move) or isn't
+    rock, paper or scissors.
+    
+    """
+    if move is None:
+        raise ValueError("No move was chosen (got None). Check Bot.choose_move.")
+    if isinstance(move, str):
+        text = move.strip().lower()
+    elif isinstance(move, type):
+        text = move.__name__.lower()          # a class like Rock, not Rock()
+    else:
+        text = type(move).__name__.lower()    # an object like Rock()
+    for name in BEATS:
+        if name in text:      # also matches names like "PlayerRock"
+            return name
+    raise ValueError(f"Unknown move: {move!r}")
 
 
 def get_power_up(move):
@@ -18,7 +37,7 @@ def get_power_up(move):
     Player.py stores it in self.__power_up inside class Move, which Python
     renames to _Move__power_up (name mangling).
     """
-    return getattr(move, "_Move__power_up", None)
+    return getattr(move, "_Move__power_up", getattr(move, "_power_up", None))
 
 
 def decide_winner(player_move, opponent_move):
@@ -42,7 +61,7 @@ def resolve_battle(player_move, opponent_move):
     multiplier = 2 if get_power_up(player_move) == "Thorny" else 1
 
     if result == "win":
-        return "win", 0, player_move.base_points * multiplier
+        return "win", 0, getattr(player_move, "base_points", 10) * multiplier
     if result == "loss":
         return "loss", LIFE_LOST * multiplier, 0
     return "tie", 0, 0
