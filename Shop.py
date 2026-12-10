@@ -17,3 +17,18 @@ def upgrade_cost(move):
     Returns: int
     """
     return UPGRADE_COST * move.stage
+
+
+def show_moves(player):
+    """prints how much money the player has and the stage/cost for each move
+    Args:
+        player (Player)
+    Side effect: prints the shop menu
+    """
+    print(f"Money: ${player.money}")
+    for move in [player.rock, player.paper, player.scissors]:
+        name = type(move).__name__  # gets "Rock", "Paper", etc. (can't use print(move) bc __str__ is broken rn)
+        if move.stage >= 3:
+            print(f"{name} - stage {move.stage} (MAX)")
+        else:
+            print(f"{name} - stage {move.stage} | upgrade cost: ${upgrade_cost(move)}")
