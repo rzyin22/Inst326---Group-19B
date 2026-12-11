@@ -35,11 +35,18 @@ class Opponent(Player.Player):
 
     def choose_move(self, player, player_move):
         if player.luck_modifier == 1:
-            num = random.randint(0,2)
-            move = self.moveset[num]
-        else: #more likely to respond a move ending with a tie or win for the player if player luck is higher
-            move = None#wip
-        return move
+            return self.moveset[random.randint(0, 2)]
+            
+            outcomes = {
+                "rock": (self.scissors, self.rock, self.paper),
+                "paper": (self.rock, self.paper, self.scissors),
+                "scissors": (self.paper, self.scissors, self.rock),
+            }
+            p_name = getattr(player_move, "name", str(player_move)).lower()
+            lose_move, tie_move, win_move = outcomes[p_name]
+
+        weights = [max(0.1, player.luck_modifier), 1.0, 1.0] #higher player luck makes the bot more likely to lose or tie
+        return random.choices([lose_move, tie_move, win_move], weights=weights, k=1)[0]
 
     def create_moveset(self, difficulty):
         """
