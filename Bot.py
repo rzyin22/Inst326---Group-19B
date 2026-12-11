@@ -12,7 +12,14 @@ generate_upgrades(level): Gives opponent random/pseudorandom powerups from the g
 
 class Opponent(Player.Player):
     def __init__(self, difficulty):
-        """Create an instance of a new bot opponent with moves"""
+        """Create an instance of a new bot opponent with moves
+        
+        Args:
+            difficulty(str): opponent tiers (rookie, wizard, champion)
+            
+        Raises:
+            ValueError: If difficulty is not one of the valid tier names
+        """
         super().__init__(difficulty)
         self.difficulty = difficulty
         self.name = difficulty
@@ -35,6 +42,14 @@ class Opponent(Player.Player):
         self.create_moveset(difficulty)
 
     def choose_move(self, player, player_move):
+        """Select a move for the opponent, weighted by the players luck modifier.
+        Args:
+            player (Player.Player): the human player
+            player_move (Player.Move): the move object chosen by the player
+
+        Returns:
+            Player.Move: The opponent's chosen object, either rock, paper, or scissors.
+        """
         if player.luck_modifier == 1:
             return self.moveset[random.randint(0, 2)]
             
@@ -50,9 +65,9 @@ class Opponent(Player.Player):
         return random.choices([lose_move, tie_move, win_move], weights=weights, k=1)[0]
 
     def create_moveset(self, difficulty):
-        """
-
-
+        """populate self.rock, self.paper, self.scissors, and self.moveset
+        Args:
+            difficulty(str): Opponent tier used to scale move stages and powerups
         """
         self.rock = self.make_rock(difficulty)
         self.paper = self.make_paper(difficulty)
@@ -60,6 +75,13 @@ class Opponent(Player.Player):
         self.moveset = [self.rock, self.paper, self.scissors]
 
     def make_rock(self, difficulty):
+        """Rock move scaled to opponent difficulty
+        Args:
+            difficulty(str): Opponent tier (rookie, wizard, or champion)
+
+        Returns:
+            Player.Rock: A rock instance with the proper stage and powerup
+        """
         if difficulty == "Wizard":
             power_up_pool = ["Thorny", "Heavy", "Shiny", None, None, None] #50 percent chance of no powerup
             return Player.Rock(power_up_pool[random.randint(0,5)], random.randint(1,2))
@@ -70,6 +92,13 @@ class Opponent(Player.Player):
             return Player.Rock()
 
     def make_paper(self, difficulty):
+        """Paper move scaled to opponent difficulty
+        Args:
+            difficulty(str): Opponent tier (rookie, wizard, or champion)
+
+        Returns:
+            Player.Paper: A paper instance with the proper stage and powerup
+        """
         if difficulty == "Wizard":
             power_up_pool = ["Thorny", "Carbon Fiber", "Shiny", None, None, None] #50% chance of no powerup
             return Player.Paper(power_up_pool[random.randint(0, 5)], random.randint(1, 2))
@@ -80,6 +109,13 @@ class Opponent(Player.Player):
             return Player.Paper()
 
     def make_scissors(self, difficulty):
+        """Scissors move scaled to opponent difficulty
+        Args:
+            difficulty(str): Opponent tier (rookie, wizard, or champion)
+
+        Returns:
+            Player.Scissors: A scissors instance with the proper stage and powerup
+        """
         if difficulty == "Wizard":
             power_up_pool = ["Thorny", "Karambit", "Shiny", None, None, None] #50% chance of no powerup
             return Player.Scissors(power_up_pool[random.randint(0, 5)], random.randint(1, 2))
