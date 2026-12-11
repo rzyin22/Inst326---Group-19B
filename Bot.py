@@ -20,6 +20,7 @@ class Opponent(Player.Player):
         self.rock = None
         self.paper = None
         self.scissors = None
+        
         if difficulty == "Rookie":
             self.health = 50
             self.luck_modifier = 1.0
@@ -37,13 +38,13 @@ class Opponent(Player.Player):
         if player.luck_modifier == 1:
             return self.moveset[random.randint(0, 2)]
             
-            outcomes = {
-                "rock": (self.scissors, self.rock, self.paper),
-                "paper": (self.rock, self.paper, self.scissors),
-                "scissors": (self.paper, self.scissors, self.rock),
-            }
-            p_name = getattr(player_move, "name", str(player_move)).lower()
-            lose_move, tie_move, win_move = outcomes[p_name]
+        outcomes = {
+            "rock": (self.scissors, self.rock, self.paper),
+            "paper": (self.rock, self.paper, self.scissors),
+            "scissors": (self.paper, self.scissors, self.rock),
+        }
+        p_name = type(player_move).__name__.lower()
+        lose_move, tie_move, win_move = outcomes[p_name]
 
         weights = [max(0.1, player.luck_modifier), 1.0, 1.0] #higher player luck makes the bot more likely to lose or tie
         return random.choices([lose_move, tie_move, win_move], weights=weights, k=1)[0]
@@ -66,7 +67,7 @@ class Opponent(Player.Player):
             power_up_pool = ["Thorny", "Heavy", "Shiny"]
             return Player.Rock(power_up_pool[random.randint(0,2)], random.randint(2,3))
         else:
-            return Player.Rock
+            return Player.Rock()
 
     def make_paper(self, difficulty):
         if difficulty == "Wizard":
@@ -76,7 +77,7 @@ class Opponent(Player.Player):
             power_up_pool = ["Thorny", "Carbon Fiber", "Shiny"]
             return Player.Paper(power_up_pool[random.randint(0, 2)], random.randint(2, 3))
         else:
-            return Player.Paper
+            return Player.Paper()
 
     def make_scissors(self, difficulty):
         if difficulty == "Wizard":
@@ -86,7 +87,7 @@ class Opponent(Player.Player):
             power_up_pool = ["Thorny", "Karambit", "Shiny"]
             return Player.Scissors(power_up_pool[random.randint(0, 2)], random.randint(2,3))
         else:
-            return Player.Scissors
+            return Player.Scissors()
 
 
 
