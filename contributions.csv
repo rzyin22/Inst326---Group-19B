@@ -1,2 +1,3 @@
 ﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
-"",Rosie Yin,,,,,,,,
+rzyin22,Rosie Yin,Adventure.py,Rock() init,1,super(),no,b0cadbd,individual,
+rzyin22,Rosie Yin,Opponent.,Move() init,2,optional parameters,no,b0cadbd,individual,
