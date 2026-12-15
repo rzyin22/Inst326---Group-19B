@@ -1,26 +1,10 @@
-"""
-TODO:
-
-Player class -> contains stat information and resources
-Variables
-Money (int)
-Health (int)
-Score (int)
-Powerups (list)
-Luck modifier (float)
-Has rock, paper, scissors classes
-Functions (non-exhaustive)
-upgrade_move(self, move): Checks that the player can afford the move. Deducts cost and upgrades it. Throws an error if the move is already level 3 or the player cannot afford it.
-use_powerup(self, powerup, move): Takes an item from a player's list of powerups and adds it to move using add_PU. Throws an error if the move cannot take this powerup.
-spend_money(self, amount) / earn_money(self, amount): Changes player’s money. If the player does not have enough money to spend, throws ValueError.
-__str__(self): Returns a string containing the players stats
-“Health: 70 | Money: $35 | Score: 45”
-
-"""
 from abc import ABC, abstractmethod
 import random
 
 class Player:
+    """
+
+    """
     def __init__(self, name):
         self.name = name
         self.money = 35
@@ -44,10 +28,22 @@ class Player:
         return f"Health: {self.health} | Money: {self.money} | Score: {self.score}"
 
     def add_score(self, points):
+        """adds new points to score
+        Args: points (int)
+
+        Author: Rosie Yin
+        """
         if points > 0:
             self.score += points
 
     def get_move(self,move):
+        """ returns respective move instance based on input
+        Args: string, exactly "rock" "paper" or "scissors"
+
+        return: corresponding rock() paper() or scissors() class instance
+
+        Author: Rosie Yin
+        """
         if move.lower() == "rock":
             return self.rock
         elif move.lower()== "paper":
@@ -55,31 +51,32 @@ class Player:
         else:
             return self.scissors
 
-"""
-TODO:
-Variables
-Name (str)
-Stage (int 1-3)
-Base points (int)
-Functions
-upgrade(): Increments the current stage and increases the base score. If stage is 3, will raise an error.
-calculate_points(luck_modifier): Calculates score. Multiplies base score by any powerups in this move (e.g. thorny) and has a chance to gain additional points depending on the luck modifier.
-add_PU(Powerup): Adds the specified powerup if it is in Valid_moves for this move and does not exceed a total weight of 5. Otherwise, it raises an error.
-remove_PU(self): Removes used powerups (e.g laminated when used once).
-
-"""
-
 class Move(ABC):
+    """ Abstract class for methods associated with rock-paper-scissors moves
+        Author: Rosie Yin
+    """
     @abstractmethod
     def __init__(self, power_up=None, stage=1):
+        """creates new move with a powerup and stage
+        Args: power_up (Powerup), stage (int, 1-3)
+        Author: Rosie Yin,
+        TECHNIQUE CLAIMED: optional parameters
+        """
         self.base_points = 5 + stage*5
         self.stage = stage # max 3 stages
         self.power_up = power_up
 
     def get_points(self, player):
+        """ returns the points calculated from player luck and base move points
+        Args: player (Player)
+        Author: Rosie Yin
+        """
         return self.base_points + int(random.random() * player.get_luck())
 
     def set_stage(self):
+        """increments move stage and base points if possible
+        Author: Rosie Yin
+        """
         if self.stage >= 3:
             raise ValueError("Already at max stage")
         else:
@@ -87,29 +84,44 @@ class Move(ABC):
             self.base_points += 5
 
     def remove_PU(self):
+        """ removes the powerup from a move
+        Author: Rosie Yin
+        """
         self.power_up = None
 
+    def get_power_up(self):
+        """returns the current powerup, or none on the move has
+        Author: Rosie Yin"""
+        return self.power_up
+
     def __str__(self):
+        """returns the move as a string based on current stage and powerups
+        Author: Rosie Yin"""
         pass
 
 class Rock(Move):
     def __init__(self, power_up=None, stage=1):
+        """creates new rock with a powerup and stage
+        Args: power_up (Powerup), stage (int, 1-3)
+        Author: Rosie Yin
+        TECHNIQUE CLAIMED: super()
+        """
         super().__init__(power_up, stage)
         self.eligible_powerups = ["Thorny","Heavy","Shiny"]
 
     def set_power_up(self, new_power):
-        """
-
+        """checks if a powerup can be added to move
+        Args: new_power (powerup)
+        Author: Rosie Yin
         """
         if self.power_up:
             print("Cannot add additional powerups to this move")
         elif new_power in self.eligible_powerups:
             self.power_up = new_power
 
-    def get_power_up(self):
-        return None
-
     def __str__(self):
+        """returns the move as a string based on current stage and powerups
+        Author: Rosie Yin"""
         if self.power_up:
             return f"Rock, stage: {self.stage}, power up: {self.power_up}"
         else:
@@ -117,9 +129,26 @@ class Rock(Move):
 
 class Paper(Move): #same as rock class, but different eligible powerups ig
     def __init__(self, power_up=None, stage=1):
+        """creates new paper with a powerup and stage
+        Args: power_up (Powerup), stage (int, 1-3)
+        Author: Rosie Yin
+        """
         super().__init__(power_up)
-        self.eligible_powerups = ["Thorny", "Laminated", ""]
+        self.eligible_powerups = ["Thorny", "Carbon Fiber", "Shiny"]
+
+    def set_power_up(self, new_power):
+        """checks if a powerup can be added to move
+        Args: new_power (powerup)
+        Author: Rosie Yin
+        """
+        if self.power_up:
+            print("Cannot add additional powerups to this move")
+        elif new_power in self.eligible_powerups:
+            self.power_up = new_power
+
     def __str__(self):
+        """returns the move as a string based on current stage and powerups
+        Author: Rosie Yin"""
         if self.power_up:
             return f"Paper, stage: {self.stage}, power up: {self.power_up}"
         else:
@@ -127,10 +156,27 @@ class Paper(Move): #same as rock class, but different eligible powerups ig
 
 class Scissors(Move):
     def __init__(self, power_up=None, stage=1):
+        """creates new move with a powerup and stage
+        Args: power_up (Powerup), stage (int, 1-3)
+        Author: Rosie Yin
+        """
         super().__init__(power_up)
-        self.eligible_powerups = ["Thorny", "", ""]
+        self.eligible_powerups = ["Thorny", "Karambit", "Shiny"]
+
+    def set_power_up(self, new_power):
+        """checks if a powerup can be added to move
+        Args: new_power (powerup)
+        Author: Rosie Yin
+        """
+        if self.power_up:
+            print("Cannot add additional powerups to this move")
+        elif new_power in self.eligible_powerups:
+            self.power_up = new_power
 
     def __str__(self):
+        """returns the move as a string based on current stage and powerups
+        Author: Rosie Yin"""
+
         if self.power_up:
             return f"Scissors, stage: {self.stage}, power up: {self.power_up}"
         else:
