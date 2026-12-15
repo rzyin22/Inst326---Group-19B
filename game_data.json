@@ -2,7 +2,7 @@
   "PU_descriptions": {
     "Thorny":"Double the points when winning, double the health lost when losing",
                     "Heavy":"Beats Paper. Once.",
-                    "Shiny":"Double money after battle if win",
+                    "Shiny":"Double money after battle if win. may affect luck.",
                     "Carbon Fiber":"Reduces health lost on loss",
                     "Karambit":"Wins if you tie"
   },

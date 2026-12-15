@@ -1,5 +1,10 @@
 """Battle logic for Ultimate Rock Paper Scissors (basic version)."""
+"""
+TODO:
+add powerup handling for the rest of the powerups
+gain money after combat 
 
+"""
 
 # Which move each move beats.
 BEATS = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
@@ -51,7 +56,7 @@ def decide_winner(player_move, opponent_move):
     return "loss"
 
 
-def resolve_battle(player_move, opponent_move):
+def resolve_battle(player, player_move, opponent_move):
     """Decide one round and return (result, life_lost, points).
 
     Thorny doubles the points for a win and the life lost for a loss.
@@ -61,7 +66,7 @@ def resolve_battle(player_move, opponent_move):
     multiplier = 2 if get_power_up(player_move) == "Thorny" else 1
 
     if result == "win":
-        return "win", 0, getattr(player_move, "base_points", 10) * multiplier
+        return "win", 0, player_move.get_points(player) * multiplier
     if result == "loss":
         return "loss", LIFE_LOST * multiplier, 0
     return "tie", 0, 0
@@ -79,7 +84,7 @@ def calculate_result(player, opponent, player_move, opponent_move):
     """Called by Adventure.py. Plays one round, updates the player,
     prints what happened, and returns "Win", "Loss" or "Tie".
     """
-    result, life_lost, points = resolve_battle(player_move, opponent_move)
+    result, life_lost, points = resolve_battle(player, player_move, opponent_move)
     update_score(player, result, life_lost, points)
 
     print(f"You played {move_name(player_move)}. "

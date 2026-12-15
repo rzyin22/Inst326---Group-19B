@@ -51,6 +51,9 @@ class Player:
         else:
             return self.scissors
 
+    def get_luck(self):
+        """returns player luck"""
+        return self.luck_modifier
 class Move(ABC):
     """ Abstract class for methods associated with rock-paper-scissors moves
         Author: Rosie Yin
