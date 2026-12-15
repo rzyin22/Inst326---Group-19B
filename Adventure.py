@@ -2,6 +2,7 @@ import Logic
 import Player
 from Bot import Opponent
 import Shop
+import json
 """
 Gameplay Loop:
 
@@ -33,12 +34,12 @@ def instructions():
 
     Author: Rosie Yin
     """
-    print("""
-Welcome to Ultimate Rock Paper Scissors
-Your goal is to win enough rock-paper-scissors matches to reach a score of 100!
-After every match, you gain money and have an option to upgrade your moves to score more points, 
-or buy powerups for them to tip the balance in your favor.
-    """)
+    with open('game_data.json') as f:
+        data = json.load(f)
+
+    inst_string = data['instructions']
+
+    print(inst_string)
 
 class NewGame:
     """Prepares the game environment for a game of ultimate rock paper scissors

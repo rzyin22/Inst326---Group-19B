@@ -1,0 +1,10 @@
+{
+  "PU_descriptions": {
+    "Thorny":"Double the points when winning, double the health lost when losing",
+                    "Heavy":"Beats Paper. Once.",
+                    "Shiny":"Double money after battle if win",
+                    "Carbon Fiber":"Reduces health lost on loss",
+                    "Karambit":"Wins if you tie"
+  },
+  "instructions": "Welcome to Ultimate Rock Paper Scissors\nYour goal is to win enough rock-paper-scissors matches to reach a score of 100!\nAfter every match, you gain money and have an option to upgrade your moves to score more points, \nor buy powerups for them to tip the balance in your favor."
+}
