@@ -36,6 +36,5 @@ Your goal is to win enough rock-paper-scissors matches to reach a score of 100!
 After every match, you gain money and have an option to upgrade your moves to score more points, 
 or buy powerups for them to tip the balance in your favor...but your opponents also get powerups too
 
-[WIP]
 
-contributions.csv goes here
+[contributions.csv](contributions.csv)
