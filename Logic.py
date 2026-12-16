@@ -3,8 +3,6 @@
 Works out who wins each round, applies the powerups on both moves, and
 updates the player's score, health and money
 
-Written by Kidus Girma
-
 """
 
 import Shop
@@ -18,6 +16,8 @@ CARBON_FIBER_FACTOR = 0.5  # Carbon Fiber halves the health lost
 
 def move_name(move):
     """Get the name of a move
+
+    Author: Kidus Girma
 
     Arguments:
         move: A move object like Rock(), a move class like Rock, or a string like "Rock"
@@ -44,6 +44,8 @@ def move_name(move):
 def get_power_up(move):
     """Get the powerup on a move
 
+    Author: Kidus Girma
+
     Arguments:
         move: The move to check
 
@@ -56,6 +58,8 @@ def get_power_up(move):
 
 def decide_winner(player_move, opponent_move):
     """Compare two moves using normal rock-paper-scissors rules
+
+    Author: Kidus Girma
 
     Powerups are ignored here
 
@@ -78,6 +82,8 @@ def decide_winner(player_move, opponent_move):
 def apply_heavy(result, player_move, opponent_move):
     """Let a Heavy rock beat paper, once
 
+    Author: Kidus Girma
+
     Arguments:
         result (str): The result so far ("win", "loss", or "tie")
         player_move (Move): The player's move
@@ -87,9 +93,6 @@ def apply_heavy(result, player_move, opponent_move):
         String: The new result. A player's Heavy rock that lost to paper
             becomes "win". An opponent's Heavy rock that lost to the
             player's paper becomes "loss"
-
-    Side effects:
-        Removes the Heavy powerup from the move that used it
     """
 
     mine = move_name(player_move)
@@ -105,6 +108,8 @@ def apply_heavy(result, player_move, opponent_move):
 
 def apply_karambit(result, player_move, opponent_move):
     """Let a Karambit turn a tie into a win
+
+    Author: Kidus Girma
 
     Arguments:
         result (String): The result so far ("win", "loss", or "tie")
@@ -129,6 +134,8 @@ def apply_karambit(result, player_move, opponent_move):
 def life_lost_on_loss(player_move, opponent_move):
     """Work out how much health the player loses when they lose a round
 
+    Author: Kidus Girma
+
     Starts at LIFE_LOST. The player's Thorny doubles it, the opponent's
     Thorny doubles it, and the player's Carbon Fiber halves it
 
@@ -151,6 +158,8 @@ def life_lost_on_loss(player_move, opponent_move):
 
 def resolve_battle(player, player_move, opponent_move):
     """Decide one round, including powerups. Our group's main algorithm (HEART OF ALGORITHIM)
+
+    Author: Kidus Girma
 
     The steps run in the same order, so every round has one
     clear result:
@@ -187,6 +196,8 @@ def resolve_battle(player, player_move, opponent_move):
 def money_earned(result, player_move):
     """Work out the money the player gets after a round.
 
+    Author: Kidus Girma
+
     Arguments:
         result (str): "win", "loss", or "tie".
         player_move (Move): The player's move.
@@ -205,7 +216,9 @@ def money_earned(result, player_move):
 def update_score(player, result, life_lost, points):
     """Apply one round's result to the player
 
-    Args:
+    Author: Kidus Girma
+
+    Arguments:
         player (Player): The human player
         result (str): "win", "loss", or "tie"
         life_lost (int): Health to take away on a loss
@@ -220,6 +233,9 @@ def update_score(player, result, life_lost, points):
 
 def calculate_result(player, opponent, player_move, opponent_move):
     """Play one round for Adventure.py
+
+    Author: Kidus Girma
+    Technique: sequence unpacking (6)
 
     Arguments:
         player: The human player
