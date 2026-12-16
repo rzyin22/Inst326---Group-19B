@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 import random
-
+import json
 class Player:
     """
 
@@ -95,7 +95,9 @@ class Move(ABC):
     def get_power_up(self):
         """returns the current powerup, or none on the move has
         Author: Rosie Yin"""
-        return self.power_up
+        with open('game_data.json') as f:
+            data = json.load(f)
+        return self.power_up + ": "+ data["PU_descriptions"][self.power_up]
 
     def __str__(self):
         """returns the move as a string based on current stage and powerups
@@ -185,11 +187,3 @@ class Scissors(Move):
         else:
             return f"Scissors, stage: {self.stage}"
 
-class Powerup:
-    pass
-
-    descriptions = {"Thorny":"Double the points when winning, double the health lost when losing",
-                    "Heavy":"Beats Paper. Once.",
-                    "Shiny":"Double money after battle if win",
-                    "Carbon Fiber":"Reduces health lost on loss",
-                    "Karambit":"Wins if you tie"}
