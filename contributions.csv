@@ -1,3 +1,5 @@
 ﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
 rzyin22,Rosie Yin,Adventure.py,Rock() init,1,super(),no,b0cadbd,individual,
 rzyin22,Rosie Yin,Opponent.,Move() init,2,optional parameters,no,b0cadbd,individual,
+kgirma1,Kidus Girma,Logic.py,resolve_battle,1,,yes,d0855e60470eaff22be10e2babadf4853de2d3dc,individual,
+kgirma1,Kidus Girma,Logic.py,calculate_result,2,6,no,d0855e60470eaff22be10e2babadf4853de2d3dc,individual,
