@@ -13,6 +13,7 @@ generate_upgrades(level): Gives opponent random/pseudorandom powerups from the g
 class Opponent(Player.Player):
     def __init__(self, difficulty):
         """Create an instance of a new bot opponent with moves
+        Author: Kamran Irannejad
         
         Args:
             difficulty(str): opponent tiers (rookie, wizard, champion)
@@ -43,6 +44,7 @@ class Opponent(Player.Player):
 
     def choose_move(self, player, player_move):
         """Select a move for the opponent, weighted by the players luck modifier.
+        Author: Kamran Irannejad
         Args:
             player (Player.Player): the human player
             player_move (Player.Move): the move object chosen by the player
@@ -66,6 +68,9 @@ class Opponent(Player.Player):
 
     def create_moveset(self, difficulty):
         """populate self.rock, self.paper, self.scissors, and self.moveset
+        
+        Author: Kamran Irannejad
+        
         Args:
             difficulty(str): Opponent tier used to scale move stages and powerups
         """
@@ -76,6 +81,9 @@ class Opponent(Player.Player):
 
     def make_rock(self, difficulty):
         """Rock move scaled to opponent difficulty
+
+        Author: Kamran Irannejad
+        
         Args:
             difficulty(str): Opponent tier (rookie, wizard, or champion)
 
@@ -93,6 +101,9 @@ class Opponent(Player.Player):
 
     def make_paper(self, difficulty):
         """Paper move scaled to opponent difficulty
+
+        Author: Kamran Irannejad
+        
         Args:
             difficulty(str): Opponent tier (rookie, wizard, or champion)
 
@@ -110,6 +121,9 @@ class Opponent(Player.Player):
 
     def make_scissors(self, difficulty):
         """Scissors move scaled to opponent difficulty
+
+        Author: Kamran Irannejad
+        
         Args:
             difficulty(str): Opponent tier (rookie, wizard, or champion)
 
@@ -124,12 +138,4 @@ class Opponent(Player.Player):
             return Player.Scissors(power_up_pool[random.randint(0, 2)], random.randint(2,3))
         else:
             return Player.Scissors()
-
-
-
-
-
-
-
-
 
