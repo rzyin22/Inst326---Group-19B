@@ -4,3 +4,6 @@ B19-4,Rosie Yin,Opponent.,Move() init,2,2.optional parameters,no,b0cadbd,individ
 B19-2,Kidus Girma,Logic.py,resolve_battle,1,,yes,d0855e60470eaff22be10e2babadf4853de2d3dc,individual,
 B19-2,Kidus Girma,Logic.py,calculate_result,2,6.Sequence Unpacking,no,d0855e60470eaff22be10e2babadf4853de2d3dc,individual,
 B19-3,Kamran Irannejad, Bot.py,Opponent.choose_move,1,11.composition of two custom classes,no,46b226f,individual,Weighted random move selection based on player luck modifier
+B19-1,Efieson Estifanos,Shop.py,make_stock,1,,no,6bcb09d,individual,Randomly picks up to 3 powerups to sell for moves that don't have one yet
+B19-1,Efieson Estifanos,Shop.py,buy_powerup,2,,no,d626e16,individual,Checks the move and the player's money then adds the powerup and removes it from the stock
+B19-1,Efieson Estifanos,Shop.py,open,,list comprehension,no,a90a9f0,individual,Makes a list of the powerup numbers the player can pick
