@@ -86,6 +86,7 @@ def show_powerups(stock):
         stock (list): (move_input, powerup) tuples from make_stock
     Side effect: prints the powerup menu
     Author: Efieson Estifanos
+    TECHNIQUE CLAIMED: json.loads() (12)
 
     """
     data = json.loads(Path('game_data.json').read_text())  # can't use open() here bc the shop's open() replaces it
@@ -127,6 +128,7 @@ def open(player):
         player (Player)
     Side effect: asks for input and prints the shop stuff
     Author: Efieson Estifanos
+    TECHNIQUE CLAIMED: list comprehension (8)
 
     """
     stock = make_stock(player)  # made once so it stays the same until they leave
