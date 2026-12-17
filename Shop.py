@@ -32,9 +32,9 @@ def show_moves(player):
     for move in [player.rock, player.paper, player.scissors]:
         name = type(move).__name__  # gets "Rock", "Paper", etc.
         if move.stage >= 3:
-            print(f"{name} - stage {move.stage} (MAX)")
+            print(f"{name} - stage {move.stage} (MAX) | powerup: {move.power_up}")
         else:
-            print(f"{name} - stage {move.stage} | upgrade cost: ${upgrade_cost(move)}")
+            print(f"{name} - stage {move.stage} | upgrade cost: ${upgrade_cost(move)} | powerup: {move.power_up}")
 
 
 def upgrade(player, move_input):
@@ -115,14 +115,18 @@ def open(player):
         player (Player)
     Side effect: asks for input and prints the shop stuff
     """
+    stock = make_stock(player)  # made once so it stays the same until they leave
     shop_open = True
     while shop_open:
         print("\n----- SHOP -----")
         show_moves(player)
-        choice = input("Type rock, paper, or scissors to upgrade, or leave to exit:\n").strip().lower()
+        show_powerups(stock)
+        choice = input("Type rock, paper, or scissors to upgrade, a number to buy a powerup, or leave to exit:\n").strip().lower()
         if choice == "leave":
             shop_open = False
         elif choice in ["rock", "paper", "scissors"]:
             upgrade(player, choice)
+        elif choice in [str(n) for n in range(1, len(stock) + 1)]:
+            buy_powerup(player, stock, int(choice))
         else:
-            print("Invalid input. please enter rock, paper, scissors, or leave")
+            print("Invalid input. please enter rock, paper, scissors, a powerup number, or leave")
