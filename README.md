@@ -30,7 +30,7 @@ after downloading the files, open the terminal and navigate to the file path
 and then run 
 >py adventure.py
 >
-(try replacing py with python or python3 depending on your installation)
+(try replacing py with python or python3 depending on installation)
 
 **Testing:**<br>
 Tests for Logic.py are in test_logic.py and use pytest. In the terminal, navigate to the file path and run
@@ -45,6 +45,18 @@ Tests for Logic.py are in test_logic.py and use pytest. In the terminal, navigat
 * Powerup: a Heavy rock beats paper, then the powerup is used up
 * Winning: a win adds points to the score and $20 to money
 * Losing: a loss takes 10 health and the score stays the same
+
+Manual Test Cases:<br>
+Run py adventure.py and try the following:
+
+Invalid move: type "banana" when asked for a move. Expected: "Invalid input..." message and asked again
+Tie: play until you and the opponent pick the same move. Expected: "Tie! Go again!" and a new pick
+Win: beat the opponent. Expected: "You win!" with points and $20 added, then the shop opens
+Loss: lose to the opponent. Expected: "You lose! -10 health" and health goes down
+Shop upgrade: type rock in the shop with enough money. Expected: rock goes up a stage and money goes down
+Shop with no money: try to buy something you can't afford. Expected: "You do not have enough money."
+Leave shop: type leave. Expected: next round starts
+Game over: reach 100 score or 0 health. Expected: win or "better luck next time!" message
 
 **Instructions:**<br>
 Welcome to Ultimate Rock Paper Scissors
