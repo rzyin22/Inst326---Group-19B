@@ -1,6 +1,9 @@
 # Inst326---Group-19B
-Ultimate rock paper scissors<br>
-
+**Instructions:**<br>
+Welcome to Ultimate Rock Paper Scissors
+Your goal is to win enough rock-paper-scissors matches to reach a score of 100!
+After every match, you gain money and have an option to upgrade your moves to score more points, 
+or buy powerups for them to tip the balance in your favor...but your opponents also get powerups too
 
 **Files:**<br>
 **Adventure.py:**<br>
@@ -15,7 +18,7 @@ Ultimate rock paper scissors<br>
 * Calculates health loss and match state
 
 **Shop.py<br>**
-* creates a new shop after match, improves moves
+* creates a new shop after match, improves moves, adds powerups to player moves
 
 **Bot.py**<br>
 * Defines opponent tiers with scaled moves and powerups
@@ -38,7 +41,7 @@ Tests for Logic.py are in test_logic.py and use pytest. In the terminal, navigat
 >
 (try replacing py with python or python3 depending on version)
 
-**test_logic.py**<br>
+**[test_logic.py](test_logic.py)**<br>
 * Match tie: rock vs rock returns "Tie"
 * Match win: rock vs scissors returns "Win"
 * Match loss: rock vs paper returns "Loss"
@@ -49,20 +52,13 @@ Tests for Logic.py are in test_logic.py and use pytest. In the terminal, navigat
 Manual Test Cases:<br>
 Run py adventure.py and try the following:
 
-Invalid move: type "banana" when asked for a move. Expected: "Invalid input..." message and asked again
-Tie: play until you and the opponent pick the same move. Expected: "Tie! Go again!" and a new pick
-Win: beat the opponent. Expected: "You win!" with points and $20 added, then the shop opens
-Loss: lose to the opponent. Expected: "You lose! -10 health" and health goes down
-Shop upgrade: type rock in the shop with enough money. Expected: rock goes up a stage and money goes down
-Shop with no money: try to buy something you can't afford. Expected: "You do not have enough money."
-Leave shop: type leave. Expected: next round starts
-Game over: reach 100 score or 0 health. Expected: win or "better luck next time!" message
-
-**Instructions:**<br>
-Welcome to Ultimate Rock Paper Scissors
-Your goal is to win enough rock-paper-scissors matches to reach a score of 100!
-After every match, you gain money and have an option to upgrade your moves to score more points, 
-or buy powerups for them to tip the balance in your favor...but your opponents also get powerups too
-
+Invalid move: type "banana" when asked for a move. Expected: "Invalid input..." message and asked again<br>
+Tie: play until you and the opponent pick the same move. Expected: "Tie! Go again!" and a new pick<br>
+Win: beat the opponent. Expected: "You win!" with points and $20 added, then the shop opens<br>
+Loss: lose to the opponent. Expected: "You lose! -10 health" and health goes down<br>
+Shop upgrade: type rock in the shop with enough money. Expected: rock goes up a stage and money goes down<br>
+Shop with no money: try to buy something you can't afford. Expected: "You do not have enough money."<br>
+Leave shop: type leave. Expected: next round starts<br>
+Game over: reach 100 score or 0 health. Expected: win or "better luck next time!" message<br>
 
 [contributions.csv](contributions.csv)

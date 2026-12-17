@@ -2,10 +2,14 @@ from abc import ABC, abstractmethod
 import random
 import json
 class Player:
-    """
-
+    """Tracks player stats and moves
     """
     def __init__(self, name):
+        """Sets up starting information for player
+        Args: name (str)
+
+        Author: Kamran
+        """
         self.name = name
         self.money = 35
         self.health = 75
@@ -17,14 +21,27 @@ class Player:
         self.scissors = Scissors()
         
     def spend_money(self, amount):
+        """Adjust player money when spent at shop
+        Args: amount (int)
+        Side Effect: raises valueError if amount attempted to spend is more than player money
+        Author: Kamran
+        """
         if self.money < amount:
             raise ValueError("You do not have enough money.")
         self.money -= amount
 
     def earn_money(self, amount):
+        """adds an amount of money to player
+        Args: amount (int)
+        Author: Kamran
+        """
         if amount > 0:
             self.money += amount
     def __str__(self):
+        """Displays player health, money, and score
+        Returns: string
+        Author: Kamran
+        """
         return f"Health: {self.health} | Money: {self.money} | Score: {self.score}"
 
     def add_score(self, points):

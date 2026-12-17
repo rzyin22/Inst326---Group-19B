@@ -184,7 +184,6 @@ class NewGame:
         print(f"Round: {self.round}")
 
 if __name__ == "__main__":
-    #testing goes here
+    """Starts a new instance of ultimate rock paper scissors"""
     demo = NewGame()
-    assert demo.round == 1
     demo.instance()
