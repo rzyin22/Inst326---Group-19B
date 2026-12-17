@@ -86,6 +86,29 @@ def show_powerups(stock):
         print(f"{number}. {powerup} {move_input} - {data['PU_descriptions'][powerup]}")
 
 
+def buy_powerup(player, stock, number):
+    """buys a powerup from the stock and puts it on its move
+    Args:
+        player (Player)
+        stock (list): (move_input, powerup) tuples from make_stock
+        number (int): the number next to the powerup in the menu
+    Side effect: takes the player's money, adds the powerup, removes it from the stock
+    """
+    move_input, powerup = stock[number - 1]
+    move = player.get_move(move_input)
+    if move.power_up:  # check this first so we don't take their money for nothing
+        print(f"Your {move_input} already has {move.power_up}!")
+        return
+    try:
+        player.spend_money(POWERUP_COST)
+    except ValueError as e:
+        print(e)
+        return
+    move.set_power_up(powerup)
+    stock.pop(number - 1)
+    print(f"{move_input.capitalize()} now has {powerup}!")
+
+
 def open(player):
     """opens the shop, keeps looping until the player types leave
     Args:
