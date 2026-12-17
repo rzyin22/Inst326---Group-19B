@@ -2,10 +2,15 @@
 Shop.py
 after every match the player goes to the shop and can upgrade their moves
 each upgrade bumps the move up a stage and gives +5 base points (max is stage 3)
+the shop also sells 3 random powerups each visit
 """
+import json
+import random
+from pathlib import Path
 
 UPGRADE_COST = 15  # gets multiplied by stage so 1->2 is $15 and 2->3 is $30
 WIN_REWARD = 20    # how much money you get for winning a match
+POWERUP_COST = 25  # same price for every powerup
 
 
 def upgrade_cost(move):
@@ -50,6 +55,35 @@ def upgrade(player, move_input):
         return
     move.set_stage()
     print(f"{move_input.capitalize()} upgraded to stage {move.stage}!")
+
+
+def make_stock(player):
+    """picks up to 3 random powerups to sell, only for moves that don't have one yet
+    Args:
+        player (Player)
+    Returns: list of (move_input, powerup) tuples, like ("rock", "Heavy")
+    """
+    options = []
+    for move_input in ["rock", "paper", "scissors"]:
+        move = player.get_move(move_input)
+        if not move.power_up:
+            for powerup in move.eligible_powerups:
+                options.append((move_input, powerup))
+    return random.sample(options, min(3, len(options)))
+
+
+def show_powerups(stock):
+    """prints the powerups for sale with a number to pick them by
+    Args:
+        stock (list): (move_input, powerup) tuples from make_stock
+    Side effect: prints the powerup menu
+    """
+    data = json.loads(Path('game_data.json').read_text())  # can't use open() here bc the shop's open() replaces it
+    print(f"Powerups (${POWERUP_COST} each):")
+    if not stock:
+        print("None for sale right now")
+    for number, (move_input, powerup) in enumerate(stock, start=1):
+        print(f"{number}. {powerup} {move_input} - {data['PU_descriptions'][powerup]}")
 
 
 def open(player):
