@@ -19,6 +19,10 @@ Ultimate rock paper scissors<br>
 **Shop.py<br>**
 * creates a new shop after match, improves moves
 
+**Bot.py**<br>
+* Defines opponent tiers with scaled moves and powerups
+* Includes  luck-weighted random move selection
+
 **How to Run:**
 (requires python downloaded)<br>
 after downloading the files, open the terminal and navigate to the file path
