@@ -9,8 +9,6 @@ Ultimate rock paper scissors<br>
 
 **Player.py:**<br>
 *   Contains the player and move classes
-**Bot.py**<br>
- *    Opponent creation code and move management
 
 **Logic.py**<br>
 *   Match result Algorithm
