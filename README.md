@@ -32,6 +32,20 @@ and then run
 >
 (try replacing py with python or python3 depending on your installation)
 
+**Testing:**<br>
+Tests for Logic.py are in test_logic.py and use pytest. In the terminal, navigate to the file path and run
+>py -m pytest
+>
+(try replacing py with python or python3 depending on version)
+
+**test_logic.py**<br>
+* Match tie: rock vs rock returns "Tie"
+* Match win: rock vs scissors returns "Win"
+* Match loss: rock vs paper returns "Loss"
+* Powerup: a Heavy rock beats paper, then the powerup is used up
+* Winning: a win adds points to the score and $20 to money
+* Losing: a loss takes 10 health and the score stays the same
+
 **Instructions:**<br>
 Welcome to Ultimate Rock Paper Scissors
 Your goal is to win enough rock-paper-scissors matches to reach a score of 100!
