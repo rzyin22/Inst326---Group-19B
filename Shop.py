@@ -18,6 +18,8 @@ def upgrade_cost(move):
     Args:
         move (Move): rock, paper, or scissors object from the player
     Returns: int
+    Author: Efieson Estifanos
+
     """
     return UPGRADE_COST * move.stage
 
@@ -27,6 +29,8 @@ def show_moves(player):
     Args:
         player (Player)
     Side effect: prints the shop menu
+    Author: Efieson Estifanos
+
     """
     print(f"Money: ${player.money}")
     for move in [player.rock, player.paper, player.scissors]:
@@ -43,6 +47,8 @@ def upgrade(player, move_input):
         player (Player)
         move_input (str): "rock", "paper", or "scissors"
     Side effect: takes the player's money, upgrades the move, prints what happened
+    Author: Efieson Estifanos
+
     """
     move = player.get_move(move_input)
     if move.stage >= 3:  # check this first so we don't take their money for nothing
@@ -62,6 +68,8 @@ def make_stock(player):
     Args:
         player (Player)
     Returns: list of (move_input, powerup) tuples, like ("rock", "Heavy")
+    Author: Efieson Estifanos
+
     """
     options = []
     for move_input in ["rock", "paper", "scissors"]:
@@ -77,6 +85,8 @@ def show_powerups(stock):
     Args:
         stock (list): (move_input, powerup) tuples from make_stock
     Side effect: prints the powerup menu
+    Author: Efieson Estifanos
+
     """
     data = json.loads(Path('game_data.json').read_text())  # can't use open() here bc the shop's open() replaces it
     print(f"Powerups (${POWERUP_COST} each):")
@@ -93,6 +103,8 @@ def buy_powerup(player, stock, number):
         stock (list): (move_input, powerup) tuples from make_stock
         number (int): the number next to the powerup in the menu
     Side effect: takes the player's money, adds the powerup, removes it from the stock
+    Author: Efieson Estifanos
+
     """
     move_input, powerup = stock[number - 1]
     move = player.get_move(move_input)
@@ -114,6 +126,8 @@ def open(player):
     Args:
         player (Player)
     Side effect: asks for input and prints the shop stuff
+    Author: Efieson Estifanos
+
     """
     stock = make_stock(player)  # made once so it stays the same until they leave
     shop_open = True
