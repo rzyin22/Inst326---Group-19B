@@ -1,9 +1,7 @@
-import Player
 """
 Shop.py
 after every match the player goes to the shop and can upgrade their moves
 each upgrade bumps the move up a stage and gives +5 base points (max is stage 3)
-TODO: add powerups to the shop (have to fix the __power_up stuff in Player.py first)
 """
 
 UPGRADE_COST = 15  # gets multiplied by stage so 1->2 is $15 and 2->3 is $30
@@ -27,7 +25,7 @@ def show_moves(player):
     """
     print(f"Money: ${player.money}")
     for move in [player.rock, player.paper, player.scissors]:
-        name = type(move).__name__  # gets "Rock", "Paper", etc. (can't use print(move) bc __str__ is broken rn)
+        name = type(move).__name__  # gets "Rock", "Paper", etc.
         if move.stage >= 3:
             print(f"{name} - stage {move.stage} (MAX)")
         else:
@@ -64,7 +62,7 @@ def open(player):
     while shop_open:
         print("\n----- SHOP -----")
         show_moves(player)
-        choice = input("Type rock, paper, or scissors to upgrade, or leave to exit:\n").lower()
+        choice = input("Type rock, paper, or scissors to upgrade, or leave to exit:\n").strip().lower()
         if choice == "leave":
             shop_open = False
         elif choice in ["rock", "paper", "scissors"]:
